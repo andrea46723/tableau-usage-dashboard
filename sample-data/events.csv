@@ -1,0 +1,99 @@
+month,user,role,event_name,count
+2024-09,jsmith@example.org,Viewer,Login,3
+2024-09,jsmith@example.org,Viewer,Access View,15
+2024-09,jsmith@example.org,Viewer,Redeem Refresh Token,12
+2024-10,jsmith@example.org,Viewer,Login,4
+2024-10,jsmith@example.org,Viewer,Access View,22
+2024-10,jsmith@example.org,Viewer,Redeem Refresh Token,18
+2024-11,jsmith@example.org,Viewer,Login,5
+2024-11,jsmith@example.org,Viewer,Access View,31
+2024-11,jsmith@example.org,Viewer,Redeem Refresh Token,25
+2024-12,jsmith@example.org,Viewer,Login,3
+2024-12,jsmith@example.org,Viewer,Access View,19
+2024-12,jsmith@example.org,Viewer,Redeem Refresh Token,16
+2025-01,jsmith@example.org,Viewer,Login,4
+2025-01,jsmith@example.org,Viewer,Access View,25
+2025-01,jsmith@example.org,Viewer,Redeem Refresh Token,20
+2025-02,jsmith@example.org,Viewer,Login,3
+2025-02,jsmith@example.org,Viewer,Access View,17
+2025-02,jsmith@example.org,Viewer,Redeem Refresh Token,14
+2024-10,amartinez@example.org,Viewer,Login,5
+2024-10,amartinez@example.org,Viewer,Access View,38
+2024-10,amartinez@example.org,Viewer,Redeem Refresh Token,30
+2024-11,amartinez@example.org,Viewer,Login,6
+2024-11,amartinez@example.org,Viewer,Access View,45
+2024-11,amartinez@example.org,Viewer,Redeem Refresh Token,38
+2024-12,amartinez@example.org,Viewer,Login,4
+2024-12,amartinez@example.org,Viewer,Access View,33
+2024-12,amartinez@example.org,Viewer,Redeem Refresh Token,28
+2025-01,amartinez@example.org,Viewer,Login,5
+2025-01,amartinez@example.org,Viewer,Access View,40
+2025-01,amartinez@example.org,Viewer,Redeem Refresh Token,32
+2025-02,amartinez@example.org,Viewer,Login,6
+2025-02,amartinez@example.org,Viewer,Access View,42
+2025-02,amartinez@example.org,Viewer,Redeem Refresh Token,35
+2024-09,bwilliams@example.org,Viewer,Login,2
+2024-09,bwilliams@example.org,Viewer,Access View,8
+2024-10,bwilliams@example.org,Viewer,Login,1
+2024-10,bwilliams@example.org,Viewer,Access View,5
+2024-10,rjohnson@example.org,Viewer,Login,3
+2024-10,rjohnson@example.org,Viewer,Access View,19
+2024-10,rjohnson@example.org,Viewer,Redeem Refresh Token,15
+2024-11,rjohnson@example.org,Viewer,Login,4
+2024-11,rjohnson@example.org,Viewer,Access View,24
+2024-11,rjohnson@example.org,Viewer,Redeem Refresh Token,20
+2024-12,rjohnson@example.org,Viewer,Login,3
+2024-12,rjohnson@example.org,Viewer,Access View,21
+2024-12,rjohnson@example.org,Viewer,Redeem Refresh Token,17
+2025-01,rjohnson@example.org,Viewer,Login,4
+2025-01,rjohnson@example.org,Viewer,Access View,26
+2025-01,rjohnson@example.org,Viewer,Redeem Refresh Token,21
+2025-02,rjohnson@example.org,Viewer,Login,2
+2025-02,rjohnson@example.org,Viewer,Access View,14
+2025-02,rjohnson@example.org,Viewer,Redeem Refresh Token,11
+2024-09,lchen@example.org,Site Administrator Creator,Login,7
+2024-09,lchen@example.org,Site Administrator Creator,Access View,10
+2024-09,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,8
+2024-10,lchen@example.org,Site Administrator Creator,Login,8
+2024-10,lchen@example.org,Site Administrator Creator,Access View,12
+2024-10,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,10
+2024-11,lchen@example.org,Site Administrator Creator,Login,9
+2024-11,lchen@example.org,Site Administrator Creator,Access View,15
+2024-11,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,12
+2024-12,lchen@example.org,Site Administrator Creator,Login,7
+2024-12,lchen@example.org,Site Administrator Creator,Access View,11
+2024-12,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,9
+2025-01,lchen@example.org,Site Administrator Creator,Login,10
+2025-01,lchen@example.org,Site Administrator Creator,Access View,14
+2025-01,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,11
+2025-02,lchen@example.org,Site Administrator Creator,Login,8
+2025-02,lchen@example.org,Site Administrator Creator,Access View,13
+2025-02,lchen@example.org,Site Administrator Creator,Redeem Refresh Token,10
+2024-12,kpatel@example.org,Viewer,Login,2
+2024-12,kpatel@example.org,Viewer,Access View,10
+2024-12,kpatel@example.org,Viewer,Redeem Refresh Token,8
+2025-01,kpatel@example.org,Viewer,Login,3
+2025-01,kpatel@example.org,Viewer,Access View,14
+2025-01,kpatel@example.org,Viewer,Redeem Refresh Token,12
+2025-02,kpatel@example.org,Viewer,Login,4
+2025-02,kpatel@example.org,Viewer,Access View,18
+2025-02,kpatel@example.org,Viewer,Redeem Refresh Token,15
+2025-01,dlee@example.org,Viewer,Login,2
+2025-01,dlee@example.org,Viewer,Access View,8
+2025-01,dlee@example.org,Viewer,Redeem Refresh Token,6
+2025-02,dlee@example.org,Viewer,Login,3
+2025-02,dlee@example.org,Viewer,Access View,11
+2025-02,dlee@example.org,Viewer,Redeem Refresh Token,9
+2024-11,trodriguez@example.org,Viewer,Login,2
+2024-11,trodriguez@example.org,Viewer,Access View,7
+2024-12,trodriguez@example.org,Viewer,Login,1
+2024-12,trodriguez@example.org,Viewer,Access View,4
+2024-11,mwong@example.org,Viewer,Login,3
+2024-11,mwong@example.org,Viewer,Access View,12
+2024-11,mwong@example.org,Viewer,Redeem Refresh Token,10
+2024-12,mwong@example.org,Viewer,Login,4
+2024-12,mwong@example.org,Viewer,Access View,16
+2024-12,mwong@example.org,Viewer,Redeem Refresh Token,13
+2025-01,mwong@example.org,Viewer,Login,3
+2025-01,mwong@example.org,Viewer,Access View,14
+2025-01,mwong@example.org,Viewer,Redeem Refresh Token,11

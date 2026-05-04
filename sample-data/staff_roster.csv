@@ -1,0 +1,13 @@
+Email,First Name,Last Name,Preferred First Name,Job Title,Department,Job Level Group,Work Location,Worker Type,Termination Date
+jsmith@example.org,Jordan,Smith,,Teacher,School Programs,,RSK,Employee,
+amartinez@example.org,Ana,Martinez,,Data Analyst,Analytics,,San Jose NeST,Employee,
+bwilliams@example.org,Blake,Williams,,Teacher,School Programs,,RDCP,Employee,2024-08-15
+rjohnson@example.org,Riley,Johnson,,Principal,School Leadership,,RISE,Employee,
+lchen@example.org,Lee,Chen,,Director of Data Analytics,Analytics,,San Jose NeST,Employee,
+kpatel@example.org,Kiran,Patel,,Lead Operations Specialist,School Operations,,RSCP,Employee,
+dlee@example.org,Dana,Lee,,Human Resources Coordinator,Human Resources,,,Employee,
+egarcia@example.org,Elena,Garcia,,Talent Manager,Talent,,Nashville NeST,Employee,
+mwong@example.org,Morgan,Wong,,School Psychologist,Student Services,,RFA,Employee,
+alopez@example.org,Alex,Lopez,,Finance Analyst,Finance,,DC NeST,Employee,
+fbrown@example.org,Francis,Brown,,Technology Solutions Consultant,Technology Solutions,,,Contingent Worker,
+ssanchez@example.org,Sam,Sanchez,,Assistant Teacher,School Programs,,RTP,Employee,2024-06-01

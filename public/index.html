@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tableau Usage Audit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css" />
+  <style>
+    th[data-sort] { cursor: pointer; user-select: none; }
+    th[data-sort]:hover { background: rgba(82,48,150,0.04); }
+    th.sort-active { color: #523096; }
+    th.sort-active::after { content: ' ▼'; font-size: 10px; }
+    th.sort-active.sort-asc::after { content: ' ▲'; }
+    .badge { display:inline-block; font-size:10px; font-weight:600; border-radius:3px; padding:1px 6px; text-transform:uppercase; letter-spacing:.4px; }
+    .badge-active   { background:#d4f0e0; color:#1a7a44; }
+    .badge-inactive { background:#f5e0d4; color:#7a3a1a; }
+    .badge-source-roster { background:#e0ecf8; color:#1a4a7a; }
+    .badge-source-legacy { background:#f5f0d4; color:#7a6a1a; }
+    .filter-note { font-size:11px; color:#888; margin-top:4px; font-style:italic; min-height:14px; }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <div class="topnav-brand">
+      <img src="/logo.png" alt="Rocketship" class="topnav-logo">
+      <span class="topnav-title">Usage Audit</span>
+    </div>
+    <div class="topnav-links">
+      <a href="#" class="nav-item active" data-view="overview">Overview</a>
+      <a href="#" class="nav-item" data-view="workbooks">Workbooks</a>
+      <a href="#" class="nav-item" data-view="users">Users</a>
+      <a href="#" class="nav-item" data-view="pivot">Pivot</a>
+      <a href="#" class="nav-item" data-view="verify">Verify</a>
+    </div>
+    <div class="topnav-status">
+      <span class="status-dot" id="statusDot"></span>
+      <span id="statusLabel">Loading…</span>
+    </div>
+  </nav>
+
+  <div class="app-body">
+
+    <!-- SIDEBAR (filters only) -->
+    <aside class="sidebar">
+      <div class="sidebar-scroll">
+        <div class="sidebar-filters">
+          <div class="filter-group">
+            <label>Time range</label>
+            <select id="daysFilter">
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365" selected>Last 12 months</option>
+              <option value="730">Last 2 years</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Location</label>
+            <select id="locationFilter">
+              <option value="">Everyone</option>
+              <option value="NeST">NeST</option>
+              <option value="School-Based">School-Based</option>
+              <option value="Contractor">Contractor</option>
+              <option value="Undecided">Undecided</option>
+            </select>
+          </div>
+          <div class="filter-group" id="schoolFilterGroup" style="display:none">
+            <label>School</label>
+            <div id="schoolFilter" class="school-picker"></div>
+          </div>
+          <div class="filter-group">
+            <label>Group</label>
+            <div id="bucketFilter" class="bucket-checkbox-list" style="display:none"></div>
+          </div>
+          <div class="filter-group">
+            <label>Role</label>
+            <select id="roleFilter">
+              <option value="">All roles</option>
+              <option value="Viewer">Viewer</option>
+              <option value="Site Administrator Creator">Admin</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Staff status</label>
+            <select id="staffStatusFilter">
+              <option value="active" selected>Active staff</option>
+              <option value="inactive">Inactive / legacy</option>
+              <option value="all">All staff</option>
+            </select>
+            <div id="staffStatusNote" class="filter-note"></div>
+          </div>
+          <div class="filter-group">
+            <label>Workbook</label>
+            <input type="text" id="pivotWbFilter" class="search-input" placeholder="Filter by name…" style="width:100%;font-size:12px;padding:5px 8px">
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-actions">
+        <button id="applyBtn">Apply filters</button>
+        <button id="resetBtn">Reset all</button>
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <!-- OVERVIEW VIEW -->
+      <section id="view-overview" class="view active">
+        <div class="metrics" id="metrics">
+          <div class="metric skeleton"></div>
+          <div class="metric skeleton"></div>
+          <div class="metric skeleton"></div>
+          <div class="metric skeleton"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">Activity over time</div>
+            <div class="legend" id="timeLegend"></div>
+            <div id="activeFilterNote" style="font-size:11px;color:#378ADD;min-height:16px;margin-bottom:4px;font-style:italic"></div>
+            <div class="chart-wrap" style="height:220px">
+              <canvas id="timeChart" role="img" aria-label="Monthly login and access view counts over time"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">Top users by views</div>
+            <div id="userListOverview" class="user-list"></div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">Event breakdown</div>
+            <div class="event-pills" id="eventPills"></div>
+            <div class="chart-wrap" style="height:48px; margin-top:16px">
+              <canvas id="eventChart" role="img" aria-label="Stacked bar chart of event type distribution"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">Users by role</div>
+            <div class="chart-wrap" style="height:220px">
+              <canvas id="roleChart" role="img" aria-label="Horizontal bar chart of unique users by site role"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WORKBOOKS VIEW -->
+      <section id="view-workbooks" class="view">
+        <div class="card" style="overflow-x:auto">
+          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
+            <span>Workbook &amp; item views</span>
+            <div style="display:flex;align-items:center;gap:14px">
+              <span id="wbFilterNote" style="font-size:11px;color:#b85800;font-weight:400"></span>
+              <label class="inline-sort-label">Sort:
+                <select id="sortFilter" class="inline-sort-select">
+                  <option value="views">Views</option>
+                  <option value="users">Unique users</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <table class="data-table" id="wbTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-sort="workbook">Workbook</th>
+                <th data-sort="item">Item / View</th>
+                <th data-sort="views">Views</th>
+                <th data-sort="users">Unique users</th>
+                <th data-sort="last_seen">Last viewed</th>
+                <th data-sort="signal">Signal</th>
+                <th data-sort="usage">Usage</th>
+              </tr>
+            </thead>
+            <tbody id="wbBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PIVOT VIEW -->
+      <section id="view-pivot" class="view">
+        <div class="card" style="padding:0;overflow:hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px 10px">
+            <span class="card-header" style="margin:0">Views by workbook &amp; group</span>
+            <span id="pivotNote" style="font-size:11px;color:#BA7517;font-weight:400"></span>
+          </div>
+          <div class="pivot-wrap">
+            <table class="pivot-table">
+              <thead id="pivotHead"></thead>
+              <tbody id="pivotBody"></tbody>
+              <tfoot id="pivotFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VERIFY VIEW -->
+      <section id="view-verify" class="view">
+        <div class="card">
+          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <span>Staff roster</span>
+            <input type="text" id="staffSearch" class="search-input" placeholder="Search name, email, title…">
+          </div>
+          <table class="data-table" id="staffTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-sort="name" class="sort-active sort-asc">Name</th>
+                <th data-sort="email">Email</th>
+                <th data-sort="location">Location</th>
+                <th data-sort="bucket">Group</th>
+                <th data-sort="school">School</th>
+                <th data-sort="jobtitle">Job Title</th>
+                <th data-sort="status">Active Status</th>
+                <th data-sort="source">Staff Source</th>
+              </tr>
+            </thead>
+            <tbody id="staffBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS VIEW -->
+      <section id="view-users" class="view">
+        <div class="card">
+          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
+            <span>All active users</span>
+            <span id="usersFilterNote" style="font-size:11px;color:#b85800;font-weight:400"></span>
+          </div>
+          <table class="data-table" id="usersTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th data-sort="name">User</th>
+                <th data-sort="location">Location</th>
+                <th data-sort="bucket">Group</th>
+                <th data-sort="role">Role</th>
+                <th data-sort="views" class="sort-active">Views</th>
+                <th data-sort="logins">Logins</th>
+                <th data-sort="tokens">Tokens</th>
+                <th data-sort="events">Total</th>
+                <th data-sort="last">Last active</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>

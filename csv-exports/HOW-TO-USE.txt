@@ -1,0 +1,8 @@
+DROP BigQuery CSV exports here, then run:
+
+  node scripts/csv-to-data.js
+
+The script will detect which endpoint each file belongs to
+based on its column headers and write to data/<type>.json.
+
+Queries to run are in: queries.sql

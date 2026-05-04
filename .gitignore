@@ -1,0 +1,17 @@
+node_modules/
+.env
+service-account-key.json
+*-key.json
+
+# Generated data files contain sensitive employee & usage data — never commit
+data/*.json
+
+# Source CSVs contain PII — never commit
+csv-exports/*.csv
+
+# sample-data/ contains only synthetic data and is intentionally committed.
+# It is not caught by the patterns above (different directory), but listed here
+# as an explicit note so it is never added to the exclusion list by mistake.
+
+*.zip
+zipped_from_folder.txt

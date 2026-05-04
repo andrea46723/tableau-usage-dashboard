@@ -1,0 +1,19 @@
+{
+  "name": "tableau-usage-audit",
+  "version": "1.0.0",
+  "description": "Internal Tableau usage audit dashboard backed by BigQuery",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js"
+  },
+  "dependencies": {
+    "@google-cloud/bigquery": "^7.3.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

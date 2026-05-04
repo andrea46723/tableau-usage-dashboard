@@ -1,0 +1,48 @@
+user,role,item_name,workbook_name,project,month,views
+jsmith@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2024-11,8
+jsmith@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2024-12,6
+jsmith@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2025-01,9
+jsmith@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2025-02,7
+jsmith@example.org,Viewer,By Grade Level,Student Progress Dashboard,Academics,2024-11,5
+jsmith@example.org,Viewer,By Grade Level,Student Progress Dashboard,Academics,2024-12,4
+jsmith@example.org,Viewer,By Grade Level,Student Progress Dashboard,Academics,2025-01,6
+jsmith@example.org,Viewer,Trend Analysis,Student Progress Dashboard,Academics,2025-01,3
+rjohnson@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2024-11,4
+rjohnson@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2024-12,5
+rjohnson@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2025-01,6
+lchen@example.org,Site Administrator Creator,Overview,Student Progress Dashboard,Academics,2024-12,3
+lchen@example.org,Site Administrator Creator,Trend Analysis,Student Progress Dashboard,Academics,2025-01,2
+mwong@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2025-01,3
+mwong@example.org,Viewer,By Grade Level,Student Progress Dashboard,Academics,2025-01,2
+jsmith@example.org,Viewer,Summary,Attendance Tracker,Operations,2024-12,5
+jsmith@example.org,Viewer,Summary,Attendance Tracker,Operations,2025-01,7
+jsmith@example.org,Viewer,Summary,Attendance Tracker,Operations,2025-02,6
+jsmith@example.org,Viewer,By School,Attendance Tracker,Operations,2025-01,4
+kpatel@example.org,Viewer,Summary,Attendance Tracker,Operations,2024-12,4
+kpatel@example.org,Viewer,Summary,Attendance Tracker,Operations,2025-01,5
+kpatel@example.org,Viewer,Summary,Attendance Tracker,Operations,2025-02,6
+kpatel@example.org,Viewer,Chronic Absenteeism,Attendance Tracker,Operations,2025-01,3
+amartinez@example.org,Viewer,Summary,Attendance Tracker,Operations,2025-01,6
+amartinez@example.org,Viewer,By School,Attendance Tracker,Operations,2025-01,8
+lchen@example.org,Site Administrator Creator,By School,Attendance Tracker,Operations,2025-01,4
+amartinez@example.org,Viewer,District Summary,Assessment Results,Academics,2024-11,10
+amartinez@example.org,Viewer,District Summary,Assessment Results,Academics,2024-12,8
+amartinez@example.org,Viewer,District Summary,Assessment Results,Academics,2025-01,12
+amartinez@example.org,Viewer,By Subject,Assessment Results,Academics,2024-11,7
+amartinez@example.org,Viewer,By Subject,Assessment Results,Academics,2024-12,6
+amartinez@example.org,Viewer,By Subject,Assessment Results,Academics,2025-01,9
+mwong@example.org,Viewer,District Summary,Assessment Results,Academics,2025-01,4
+mwong@example.org,Viewer,By Subject,Assessment Results,Academics,2025-01,3
+rjohnson@example.org,Viewer,District Summary,Assessment Results,Academics,2025-01,3
+lchen@example.org,Site Administrator Creator,District Summary,Assessment Results,Academics,2025-02,5
+amartinez@example.org,Viewer,Current Year,Enrollment Overview,Operations,2025-01,5
+amartinez@example.org,Viewer,Historical,Enrollment Overview,Operations,2025-01,3
+lchen@example.org,Site Administrator Creator,Current Year,Enrollment Overview,Operations,2025-02,4
+dlee@example.org,Viewer,All Staff,Staff Directory Viewer,HR,2025-01,4
+dlee@example.org,Viewer,All Staff,Staff Directory Viewer,HR,2025-02,5
+dlee@example.org,Viewer,Active Only,Staff Directory Viewer,HR,2025-01,3
+lchen@example.org,Site Administrator Creator,All Staff,Staff Directory Viewer,HR,2025-01,8
+lchen@example.org,Site Administrator Creator,Active Only,Staff Directory Viewer,HR,2025-01,6
+bwilliams@example.org,Viewer,Overview,Student Progress Dashboard,Academics,2024-09,3
+bwilliams@example.org,Viewer,District Summary,Assessment Results,Academics,2024-10,2
+trodriguez@example.org,Viewer,Summary,Attendance Tracker,Operations,2024-11,5
